@@ -17,9 +17,21 @@ It is going to take a while to finish this command, but at the end there will be
 
 Now we have the Image lets create a container
 ```docker
-docker run -d --name app -p 4247:80 vote-app
+docker run -d --name app -p 44365:80 vote-app
 ```
 
+## Deploy .Net Core Web API
 
+In the [root folder] (https://github.com/DonRamaral/training-kubernetes-introduction/tree/master/stateless-api/Voter.Api) of our .Net Core Web API we are going to find a [Dockerfile](https://github.com/DonRamaral/training-kubernetes-introduction/blob/master/stateless-api/Voter.Api/Dockerfile) containing instruction to docker create the Image of our application.
 
+So, move your console to the root folder and execute the command
+```docker
+docker build -t vote-api .
+```
+It is going to take a while to finish this command, but at the end there will be a Docker Image with all the necessary files to run the .Net Core Web API application.
+
+Now we have the Image lets create a container
+```docker
+docker run -d --name api -p 44366:80 vote-api -e ALLOWED_ORIGIN='http://localhost:44365'
+```
 
