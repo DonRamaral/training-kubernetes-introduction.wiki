@@ -17,7 +17,7 @@ It is going to take a while to finish this command, but at the end there will be
 
 Now we have the Image lets create a container
 ```docker
-docker run -d --name vote-app -p 80:4247 vote-app
+docker run -d --name app -p 4247:80 vote-app
 ```
 
 
