@@ -24,3 +24,25 @@ So, here we are going to pull an specific version of [Nginx](https://hub.docker.
 ```docker
 docker pull nginx:1.17.1-alpine
 ```
+
+Now that we have the desired image, lets create our first container.
+'''docker
+docker run -d --name web-server -p 8080:80 nginx:1.17.1-alpine
+'''
+Here we are running a new container called web-server that redirects http://localhost:8080 request to port 80 within the container
+
+You can ran the fallowing command to learn more about parameter options for container creation
+```docker
+docker run --help
+```
+
+To list running container you can use the command
+```docker
+docker container ls
+```
+
+And to remove a container you first need to stop it then you can remove it
+```docker
+docker stop web-server
+docker rm web-server
+```
