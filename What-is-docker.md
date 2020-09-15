@@ -1,0 +1,1 @@
+Docker is a flavor of container and you can find [What is a Contianer](https://www.docker.com/resources/what-container) in their web site.
