@@ -1,0 +1,11 @@
+Welcome to the Kubernetes Introduction Training wiki!
+
+You can fallow the steps in the sidebar or listed bellow to start learning the basic about Kubernetes, to run this training lab you will need [Docker Desktop for Windows](https://hub.docker.com/editions/community/docker-ce-desktop-windows).
+
+List of content:
+
+1. What is docker
+2. Docker file
+3. Installing [Mongo](https://hub.docker.com/_/mongo) using docker
+4. What is Kubernetes
+5. 
