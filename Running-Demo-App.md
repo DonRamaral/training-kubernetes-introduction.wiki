@@ -35,3 +35,14 @@ Now we have the Image lets create a container
 docker run --name api -d -it --env ALLOWED_ORIGIN=http://localhost:44365 -p 44366:80 vote-api
 ```
 
+if we take a look at [appsettings.json](https://github.com/DonRamaral/training-kubernetes-introduction/blob/master/stateless-api/Voter.Api/appsettings.json) there is *ConnectionString* pointing to localhost. It will not work inside docker network as localhost points to the container itself, we need to update the localhost by the IP address of the Network Adapter we are using with docker, that means we need to run 
+```
+ipconfig
+```
+Ang get the Ethernet adapter vEthernet (KubernetesNAT) or Ethernet adapter vEthernet (DockerNAT) Autoconfiguration IPv4 Address, once you have it **replace** the localhost value by the IP Address.
+
+Instead of build a new image we are going to use the [docker cp](https://docs.docker.com/engine/reference/commandline/cp/) command, so that you can copy a file from your local machine to a container folder, move the console to the folder where is the new appsettings.json and run
+```
+docker cp .\appsettings.json api:app/
+```
+The above command is copping a appsettings.json to a container named *api* within the directory *app/*
