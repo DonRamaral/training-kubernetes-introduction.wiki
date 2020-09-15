@@ -46,3 +46,8 @@ Instead of build a new image we are going to use the [docker cp](https://docs.do
 docker cp .\appsettings.json api:app/
 ```
 The above command is copping a appsettings.json to a container named *api* within the directory *app/*
+
+Don't forget to restart the container so .Net can load the new settings
+```
+docker restart api
+```
