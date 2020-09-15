@@ -32,6 +32,6 @@ It is going to take a while to finish this command, but at the end there will be
 
 Now we have the Image lets create a container
 ```docker
-docker run --name api -d -it --env ALLOWED_ORIGIN=http://localhost:44365 vote-api
+docker run --name api -d -it --env ALLOWED_ORIGIN=http://localhost:44365 -p 44366:80 vote-api
 ```
 
