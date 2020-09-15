@@ -41,7 +41,7 @@ ipconfig
 ```
 Ang get the Ethernet adapter vEthernet (KubernetesNAT) or Ethernet adapter vEthernet (DockerNAT) Autoconfiguration IPv4 Address, once you have it **replace** the localhost value by the IP Address.
 
-Instead of build a new image we are going to use the [docker cp](https://docs.docker.com/engine/reference/commandline/cp/) command, so that you can copy a file from your local machine to a container folder, move the console to the folder where is the new appsettings.json and run
+Instead of build a new image we are going to use the [docker cp](https://docs.docker.com/engine/reference/commandline/cp/) command, so that you can copy a file from your local machine to a container folder, move the console to the directory where is the new appsettings.json and run
 ```
 docker cp .\appsettings.json api:app/
 ```
