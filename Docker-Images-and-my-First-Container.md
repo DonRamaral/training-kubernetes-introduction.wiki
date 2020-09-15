@@ -26,9 +26,9 @@ docker pull nginx:1.17.1-alpine
 ```
 
 Now that we have the desired image, lets create our first container.
-'''docker
+```docker
 docker run -d --name web-server -p 8080:80 nginx:1.17.1-alpine
-'''
+```
 Here we are running a new container called web-server that redirects http://localhost:8080 request to port 80 within the container
 
 You can ran the fallowing command to learn more about parameter options for container creation
