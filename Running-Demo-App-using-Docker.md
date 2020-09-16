@@ -19,7 +19,7 @@ Now we have the Image lets create a container
 ```docker
 docker run --name app -d -p 8085:80 vote-app
 ```
-There is one more thing, this Angular app gets the API URL from [app.config.json](https://github.com/DonRamaral/training-kubernetes-introduction/blob/master/stateless-app/src/assets/config/app.config.json) and we need to update its value to the one where we are going to publish our API, to do that we can use the [docker cp](https://docs.docker.com/engine/reference/commandline/cp/) command, so that you can copy a file from your local machine to a container folder. So, create a new app.config.json file and replace its url to *http://localhost:80366* then move the console to the directory where it is and run
+There is one more thing, this Angular app gets the API URL from [app.config.json](https://github.com/DonRamaral/training-kubernetes-introduction/blob/master/stateless-app/src/assets/config/app.config.json) and we need to update its value to the one where we are going to publish our API, to do that we can use the [docker cp](https://docs.docker.com/engine/reference/commandline/cp/) command, so that you can copy a file from your local machine to a container folder. So, create a new app.config.json file and replace its url to *http://localhost:8086* then move the console to the directory where it is and run
 ```
 docker cp .\app.config.json app:/usr/share/nginx/html/assets/config
 ```
@@ -38,20 +38,40 @@ It is going to take a while to finish this command, but at the end there will be
 
 Now we have the Image lets create a container
 ```docker
-docker run --name api -d -it --env ALLOWED_ORIGIN=http://localhost:44365 -p 44366:80 vote-api
+docker run --name api -d -it --env ALLOWED_ORIGIN=http://localhost:8085 -p 8086:80 vote-api
 ```
 
 if we take a look at [appsettings.json](https://github.com/DonRamaral/training-kubernetes-introduction/blob/master/stateless-api/Voter.Api/appsettings.json) there is *ConnectionString* pointing to localhost. It will not work inside docker network as localhost points to the container itself, we need to update the localhost by the IP address of the Network Adapter we are using with docker, that means we need to run 
 ```
 ipconfig
 ```
-Then get the Ethernet adapter vEthernet (KubernetesNAT) or Ethernet adapter vEthernet (DockerNAT) Autoconfiguration IPv4 Address, once you have it **replace** the localhost value by the IP Address.
+Then get the Ethernet adapter vEthernet (KubernetesNAT) or Ethernet adapter vEthernet (DockerNAT) Autoconfiguration IPv4 Address, once you know it we are going to redirect our console to the api container with the command
+```docker
+docker exec -it api bash
+```
+This command redirect our terminal to api container terminal STDIN bash, it is only possible because the BASE IMAGE we used to create its container allows to do that, it is pre-configured.
 
-Instead of build a new image we are going to use the [docker cp](https://docs.docker.com/engine/reference/commandline/cp/) command, so that you can copy a file from your local machine to a container folder, move the console to the directory where is the new appsettings.json and run
-```
-docker cp .\appsettings.json api:app/
-```
-The above command is copping a appsettings.json to a container named *api* within the directory *app/*
+If we execute the command
+'''
+ls -li
+'''
+
+Now I am going to show you something you **will not** do in the real world, but it is good to know that you can. So, a container that is based on linux provides the capability to execute Linux commands, the base image we use offers the linux package manager *apt-get*, so we are going to install *vim* that is a Linux text editor and update our file, execute the fallowing commands
+'''
+apt-get update
+apt-get install vim
+'''
+
+Once we have *vim* installed we can edit the [appsettings.json](https://github.com/DonRamaral/training-kubernetes-introduction/blob/master/stateless-api/Voter.Api/appsettings.json) using the command
+'''
+vim appsettings.json
+'''
+
+Before we start writing things we need to press the key **i** that tells vim we want to edit that text file, then we can use the arrow keys to move until the place we want to edit, go to ConnectionString and replace *localhost* by the IP Address we got previously.
+
+Once you finish the edditing you can pres *Esc* that we exit from insert mode (edit mode) and then type *!wq* that tells *vim* to write (save) and quite.
+
+If you have done something wrong you can always type *Esc* and then type *!q*, so you quit without save.
 
 Don't forget to restart the container so .Net can load the new settings
 ```
