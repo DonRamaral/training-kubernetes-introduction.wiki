@@ -82,6 +82,12 @@ kubectl create -f .\service.yaml
   ```
   So we can access the web-server through the url http://[IP Address]:30888
 
+## Describing resources
+If you want to inspect a resource you can use the *describe* command in the desired resource like:
+```kubernetes
+kubectl describe pod web-server -n demo
+```
+
 ## Deleting resources
 To delete a service you can execute the command:
 ```kubernetes
