@@ -73,6 +73,8 @@ Once you finish the edditing you can pres *Esc* that we exit from insert mode (e
 
 If you have done something wrong you can always type *Esc* and then type *!q*, so you quit without save.
 
+As I told you, it is not something you should do in production environment but it is always good to know what are you options right?!
+
 Don't forget to restart the container so .Net can load the new settings
 ```
 docker restart api
