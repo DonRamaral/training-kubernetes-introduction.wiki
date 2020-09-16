@@ -106,7 +106,7 @@ docker rmi nginx:custom
 
 ### Create a new container using my own Image
 
-[Remove]() the old web-server container before execute this command, then create a new container using the Image we just created:
+[Remove](https://github.com/DonRamaral/training-kubernetes-introduction/wiki/Getting-familiar-with-Docker#removing-containers) the old web-server container before execute this command, then create a new container using the Image we just created:
 ```docker
 docker run -d --name web-server -p 8080:80 nginx:custom
 ```
