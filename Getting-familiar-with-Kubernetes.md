@@ -37,7 +37,7 @@ Parameter list:
 Now we have create not one but two controllers one Deployment and one POD.
 
 ## Get a list of resources
-Kubernetes offers the get command to list resources, so we are going to list the deployment we have just create using the command:
+Kubernetes offers the *get* command to list resources, so we are going to list the deployment we have just create using the command:
 ```kubernetes
 kubectl get deployments -n demo
 ```
