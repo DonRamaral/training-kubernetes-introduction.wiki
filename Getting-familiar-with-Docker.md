@@ -62,3 +62,17 @@ docker rm web-server
 ```
 
 ## Creating my own Image
+
+As I said previously we can create Images from Scratch or use a BASE Image, in this case we are going to use the same nginx:1.17.1-alpine Image but instead of redirect the user to Nginx page we are going to redirect to our own mage.
+
+Before we begin create a new directory in your machine called *DEMO* and move your console to this directory, so execute the fallowing command to create our new index.html file:
+```
+echo "My own docker Image" >> Index.html
+```
+
+### Dockerfile
+Docker knows the steps to create your image using a Dockerfile, it is a plain text file with no extension where we provide instructions to create our image you can find more information in [Dockerfile reference](https://docs.docker.com/engine/reference/builder/), for now we are going to create a new file with the fallowing content and save in the *DEMO* directory as Dockerfile. The content of the file is
+```Dockerfile
+FROM nginx:1.17.1-alpine
+COPY Index.html /usr/share/nginx/html
+```
