@@ -2,12 +2,44 @@
 So far, we have learned a lot of new stuffs related to Containers and Docker itself, now it is time to use this knowledge to set up the Demo App running in your local machine.
 
 ## Architecture
-
 The project is very simple, it is a Vote App where you can register a question and users can anonymously vote "yes" or "no" as an answer to the question. The Web UI was create using Angular 8 and the Web API using .Net Core that persists data in a Mongo instance.
 
 The next steps are going to guide you through the configuration steps to run the application, good luck!
 
 ## Configure Mongo instance
+
+### Pull Image
+So, first things first lest pull [Mongo](https://hub.docker.com/_/mongo) Image using from Docker Hub using the command:
+```docker
+docker pull mongo
+```
+
+### Create Mongo container
+To create Mongo container execute the command
+```docker
+docker run --name mongo -it -d --restart always -p 27017:27017 mongo
+```
+Parameter list:
+-**-it**: For interactive processes (like a shell), you must use **-i -t** together in order to allocate a tty for the container process. **-i -t** is often written **-it**
+-**-d**: Run container in background and print its ID.
+-**--name: Container name.
+-**-p: Publish a container's port(s) to the host, what is at left from : is how you access it from your host machine and at right is the port docker uses internally in that container. You can have this parameter repeated multiple times.
+-**mongo**: the last thing you type is the image:tag you want to use.
+
+You can see the -it attribute that instructs the container to Keep STDIN open even if not attached, that is because this container provides a manner to access its command line and execute commands
+
+If everything went well you know have a Mongo Container up and running, so lets access it
+
+docker exec -it mongo bash 
+This command redirects our console to bash STDIN mongo's container
+
+The fallowing commands are going to execute mongo CLI and create a new Database called Demo, a Collection called Users insert some users and select it all
+
+mongo
+use Demo
+db.Users.insert({name: 'Jhon'})
+db.Users.insert({name: 'Mary'})
+db.Users.find(users => true)
 
 ---------------------------------------------------------------------- 
 
