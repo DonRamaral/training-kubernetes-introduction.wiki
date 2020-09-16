@@ -69,9 +69,9 @@ vim appsettings.json
 
 Before we start writing things we need to press the key **i** that tells vim we want to edit that text file, then we can use the arrow keys to move until the place we want to edit, go to ConnectionString and replace *localhost* by the IP Address we got previously.
 
-Once you finish the edditing you can pres *Esc* that we exit from insert mode (edit mode) and then type *:!wq* that tells *vim* to write (save) and quite.
+Once you finish the edditing you can pres *Esc* that we exit from insert mode (edit mode) and then type *:wq!* that tells *vim* to write (save) and quite.
 
-If you have done something wrong you can always type *Esc* and then type *:!q*, so you quit without save.
+If you have done something wrong you can always type *Esc* and then type *:q!*, so you quit without save.
 
 As I told you, it is not something you should do in production environment but it is always good to know what are you options right?!
 
