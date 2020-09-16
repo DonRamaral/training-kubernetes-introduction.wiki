@@ -86,8 +86,8 @@ In this case the */usr/share/nginx/html* is where Nginx will redirect us when we
 ### Build Image
 The (docker build)[https://docs.docker.com/engine/reference/commandline/build/] command is used to create our Image, so execute the command:
 ```docker
-docker build -t custom-web-server .
+docker build -t nginx:custom .
 ```
 Parameter list:
-- **-t**: Your Image tag
+- **-t**: It is the name:tag you want to create to your image
 - **.**: Instructs docker that the Dockerfile is in the same directory we are executing the command, otherwise you can specify the full path of the Dockerfile
