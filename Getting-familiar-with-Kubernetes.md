@@ -60,12 +60,27 @@ So, if you have create a POD using a Deployment or a YAML file you can only acce
 apiVersion: v1
 kind: Service
 metadata:
-  name: ws-service
+    name: ws-service
+    namespace: demo
 spec:
-  selector:
-    app: web-server
-  ports:
+    selector:
+        app: web-server
+    ports:
     - protocol: TCP
       port: 80
-      targetPort: 8081 
+      targetPort: 80
+      name: http
+      nodePort: 30888
+    type: NodePort
 ```
+save the file as service.yaml and execute the command within the demo directory to create the service:
+```kubernetes
+kubectl create -f .\service.yaml
+```
+**Notes**: 
+- Kubernetes works with a specific port range for type *nodePort* that is from 30000 to 32767 you can read more about (here)[https://kubernetes.io/docs/concepts/services-networking/service/#nodeport].
+- we need to run to get the thernet adapter vEthernet (KubernetesNAT) or Ethernet adapter vEthernet (DockerNAT) Autoconfiguration IPv4 Address:
+  ```
+  ipconfig
+  ```
+  So we can access the web-server through the url http://[IP Address]:30888
