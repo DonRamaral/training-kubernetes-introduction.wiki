@@ -106,7 +106,9 @@ docker rmi nginx:custom
 
 ### Create a new container using my own Image
 
-It is the same command we have executed previously bu now we are going to provide our new Image
+[Remove]() the old web-server container before execute this command, then create a new container using the Image we just created:
 ```docker
 docker run -d --name web-server -p 8080:80 nginx:custom
 ```
+Again, you can access your web-server in http://localhost:8080
+ 
