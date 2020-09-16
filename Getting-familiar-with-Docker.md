@@ -1,47 +1,62 @@
-# Concepts
+# Summary
 
-Now you know what is a container and that Docker is flavor of container, we need to understand how we can use containers.
+Container allow us to package our software in a lightweight manner, because our packages will contain only what it is need to run our software that is the software itself and its dependencies. It also allow us to maximize resource utilization from our servers, differently from Virtual Machines we wont allocate memory and CPU to docker, we just install docker and consume those resources from it. You can also take the best benefits of both worlds using docker containers in Virtual Machines, Docker Desktop for Windows does this for us and that is how it allow us to create windows and Linux containers.
 
-So, to make a long story short a container is a manner package software and when we use a container to do so we are packaging only our application and its dependencies.
+So, before we proceed, install [Docker Desktop for Windows](https://hub.docker.com/editions/community/docker-ce-desktop-windows).
 
-We can create applications that uses multiple container that interact between each other and various different scenarios, so as long as we have docker installed in a computer, the Docker Engine will take care of it for us, of course we always need to configure something right?!
+## Docker Images
 
-Where do we start? [dockerhub](https://hub.docker.com/) is a public and private (as long as you pay) image repository with hundred thousands images that you can use to build your application. If you take a look at [Docker overview](https://docs.docker.com/get-started/overview/#docker-objects) you can find the Image definition.
+To create your own container you will need a BASE Image or you can create your own image from scratch, for this training we are going to use Images from [Docker Hub](https://hub.docker.com/) that is a public and private Image Repository with hundred thousands images that we can use to build applications. You can take a look at [Docker overview](https://docs.docker.com/get-started/overview/#docker-objects) to find the Image definition.
 
-So, Images are the starting point to package your application, you can create your own or use a BASE Image to start.
+It is important to know that [Docker Desktop for Windows](https://hub.docker.com/editions/community/docker-ce-desktop-windows) requires you use a Docker Hub](https://hub.docker.com/) account to start using its images. So, enter in Docker Hub web site and create your account, after that right click in docker icon that appears in your task bar and select the sign-in option to provide your credentials.
 
-## Getting familiar with
+## First commands
 
-Docker Hub is what we know as a registry, you can have your own registry running locally or in the main Cloud Providers.
-
-To download (pull) and image from docker hub to your machine you can use the command:
+Once everything is up and running properly as mentioned in previous section, you should be able to use *docker* CLI to interact with docker.
+Checkout your docker version using the command:
 ```docker
-docker pull [image-name]:[image-tag]
+docker --version
 ```
-Tags are very important to differentiate Images no only in terms of version but also how they are build, when you don't specify the tag you get the *latest* tag.
 
-So, here we are going to pull an specific version of [Nginx](https://hub.docker.com/_/nginx) that is a Web Application Server built to run using alpine Linux distribution
+## Downloading an Image
+
+To download an image we need to use the [docker pull](https://docs.docker.com/engine/reference/commandline/pull/) command where we need to specify the image name and tag as fallowing *docker pull [image-name]:[image-tag]*, you don't need to download a image beforehand every time you want to create a new container, Docker Engine will identify weather or not you have the image and pull it for you.
+
+**Note:** Tags are important to differentiate Images not only in terms of version but also how they were built, if you don't specify the tag the *latest* tag will be applied.
+
+### Creating a Web Application Server
+
+Now you are a specialist in docker pull lets pull an specific version of [Nginx](https://hub.docker.com/_/nginx) a very famous Web Application Server that is the same Image we are going to use in our future Demo. To do so, execute the command:
 ```docker
 docker pull nginx:1.17.1-alpine
 ```
 
-Now that we have the desired image, lets create our first container.
+## Run my first container
+
+Lets use the image we just pulled and execute the [docker run](https://docs.docker.com/engine/reference/run/) command to start a new Container running that image.
 ```docker
 docker run -d --name web-server -p 8080:80 nginx:1.17.1-alpine
 ```
-Here we are running a new container called web-server that redirects http://localhost:8080 request to port 80 within the container
+Here we are running a new container called web-server that redirects http://localhost:8080 request to port 80 within the container.
+Parameters explanation:
+- **-d**: Run container in background and print its ID.
+- **--name**: Container name.
+- **p**: Publish a container's port(s) to the host, what is at left from : is how you access it from your host machine and at right is the port docker uses internally in that container. You can have this parameter repeated multiple times.
+- **nginx:1.17.1-alpine**: the last thing you type is the *image:tag* you want to use.
 
-You can ran the fallowing command to learn more about parameter options for container creation
+To know more about docker run parameters you can run the command:
 ```docker
 docker run --help
 ```
 
-To list running container you can use the command
+### List running containers
+To list running containers you can use the command:
 ```docker
-docker container ls
+docker ps
 ```
 
-And to remove a container you first need to stop it then you can remove it
+### Removing containers
+To remove a container you first need to stop it then you can remove it, achieve this using the commands:
 ```docker
 docker stop web-server
 docker rm web-server
