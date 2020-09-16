@@ -36,6 +36,8 @@ Parameter list:
 
 Now we have create not one but two controllers one Deployment and one POD.
 
+**Note**: Kubernetes wont let you access the pod unless you have configure a service, yet pods can communicate between each other with no service create.
+
 ## Get a list of resources
 Kubernetes offers the *get* command to list resources, so we are going to list the deployment we have just create using the command:
 ```kubernetes
@@ -52,4 +54,18 @@ You can use get with every resource we have in Kubernetes so you will obtain a l
 kubectl get pods --all-namespaces
 ```
 
-
+## Exposing POD
+So, if you have create a POD using a Deployment or a YAML file you can only access it after expose it. To do so Kubernetes has a Controller called [Service](https://kubernetes.io/docs/concepts/services-networking/service/). Now we are going to open a text editor and create Service.yaml in the Demo directory that was created previously in this training.
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: ws-service
+spec:
+  selector:
+    app: web-server
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8081 
+```
