@@ -18,20 +18,18 @@ Checkout your docker version using the command:
 docker --version
 ```
 
-## Downloading an Image
+### Downloading an Image
 
 To download an image we need to use the [docker pull](https://docs.docker.com/engine/reference/commandline/pull/) command where we need to specify the image name and tag as fallowing *docker pull [image-name]:[image-tag]*, you don't need to download a image beforehand every time you want to create a new container, Docker Engine will identify weather or not you have the image and pull it for you.
 
 **Note:** Tags are important to differentiate Images not only in terms of version but also how they were built, if you don't specify the tag the *latest* tag will be applied.
-
-### Creating a Web Application Server
 
 Now you are a specialist in docker pull lets pull an specific version of [Nginx](https://hub.docker.com/_/nginx) a very famous Web Application Server that is the same Image we are going to use in our future Demo. To do so, execute the command:
 ```docker
 docker pull nginx:1.17.1-alpine
 ```
 
-## Run my first container
+### Run my first container
 
 Lets use the image we just pulled and execute the [docker run](https://docs.docker.com/engine/reference/run/) command to start a new Container running that image.
 ```docker
@@ -62,3 +60,5 @@ To remove a container you first need to stop it then you can remove it, achieve 
 docker stop web-server
 docker rm web-server
 ```
+
+## Creating my own Image
