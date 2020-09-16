@@ -66,7 +66,7 @@ docker build -t vote-app .
 ```
 This command is going to take a while to finish, so be patient.
 
-### Create vote=app Container
+### Create vote-app Container
 Once you have the image you can create the container using the command:
 ```docker
 docker run --name app -d -p 8085:80 vote-app
@@ -82,59 +82,76 @@ docker cp .\app.config.json app:/usr/share/nginx/html/assets/config
 ```
 The above command is copping the app.config.json file from your local machine into a container named *app* within the directory */usr/share/nginx/html/assets/config*
 
-## Deploy .Net Core Web API
+## Deploying the .Net Core Web API (stateless-api/Voter.Api)
+In the [stateless-api/Voter.Api] (https://github.com/DonRamaral/training-kubernetes-introduction/tree/master/stateless-api/Voter.Api) we are going to find the Dockerfile used to build our Image, It is a multi stage process that I am going to explain really fast:
 
-In the [root folder] (https://github.com/DonRamaral/training-kubernetes-introduction/tree/master/stateless-api/Voter.Api) of our .Net Core Web API we are going to find a [Dockerfile](https://github.com/DonRamaral/training-kubernetes-introduction/blob/master/stateless-api/Voter.Api/Dockerfile) containing instruction to docker create the Image of our application.
+```dockerfile
+FROM mcr.microsoft.com/dotnet/core/aspnet:3.1-buster-slim AS base          # Defines the base image and creates a stage called base
+WORKDIR /app                                                               # Moves to a work directory /app 
+EXPOSE 80                                                                  # Expose container port 80
+EXPOSE 443                                                                 # Expose container port 443
 
-So, move your console to the root folder and execute the command
+FROM mcr.microsoft.com/dotnet/core/sdk:3.1-buster AS build                 # Defines the base image and creates a stage called build
+WORKDIR /src                                                               # Moves to a work directory /src
+COPY ["Voter.Api.csproj", ""]                                              # Copies Voter.Api.csproj to the root folder where the container is
+RUN dotnet restore "./Voter.Api.csproj"                                    # Execute dotnet restore command
+COPY . .                                                                   # Copy everything that is in folder that is running this command to the directory where the container is
+WORKDIR "/src/."
+RUN dotnet build "Voter.Api.csproj" -c Release -o /app/build               # Execute dotnet build
+
+FROM build AS publish                                                      # Defines the base image and creates a stage called publish
+RUN dotnet publish "Voter.Api.csproj" -c Release -o /app/publish           # Execute dotnet publish command
+
+FROM base AS final                                                         # Defines the base image and creates a stage called final
+WORKDIR /app                                                               # Moves to a work directory /app
+COPY --from=publish /app/publish .                                         # Copy files from publish stage directory /app/publish into .
+ENV ALLOWED_ORIGIN http://localhost:4200                                   # Creates and sets an environment variable called ALLOWED_ORIGIN
+ENTRYPOINT ["dotnet", "Voter.Api.dll"]                                     # Starts the Voter.Api.dll application
+```
+
+### Build vote-api image
+Move you console entry point to [stateless-api/Voter.Api] (https://github.com/DonRamaral/training-kubernetes-introduction/tree/master/stateless-api/Voter.Api) and execute command:
 ```docker
 docker build -t vote-api .
 ```
-It is going to take a while to finish this command, but at the end there will be a Docker Image with all the necessary files to run the .Net Core Web API application.
+This command is going to take a while to finish, so be patient.
 
-Now we have the Image lets create a container
+### Create vote-api Container
+Once you have the image you can create the container using the command:
 ```docker
 docker run --name api -d -it --env ALLOWED_ORIGIN=http://localhost:8085 -p 8086:80 vote-api
 ```
+At this point you are already familiar with the parameters we are using but **--env** that sets the value of an environment variable to the desired one.
 
-if we take a look at [appsettings.json](https://github.com/DonRamaral/training-kubernetes-introduction/blob/master/stateless-api/Voter.Api/appsettings.json) there is *ConnectionString* pointing to localhost. It will not work inside docker network as localhost points to the container itself, we need to update the localhost by the IP address of the Network Adapter we are using with docker, that means we need to run 
+### Updating configuration files
+The Web API uses an [appsettings.json](https://github.com/DonRamaral/training-kubernetes-introduction/blob/master/stateless-api/Voter.Api/appsettings.json)  to configure the **VoteDatabaseSettings**, within this property we are going to find a **ConnectionString** attribute that is pointing to *localhost*, it will not work inside docker network as localhost points to the container itself, we need to update the localhost by the IP address of the Network Adapter we are using with docker, that means we need to run:
 ```
 ipconfig
 ```
-Then get the Ethernet adapter vEthernet (KubernetesNAT) or Ethernet adapter vEthernet (DockerNAT) Autoconfiguration IPv4 Address, once you know it we are going to redirect our console to the api container with the command
+Then take notes of the Ethernet adapter vEthernet (KubernetesNAT) or Ethernet adapter vEthernet (DockerNAT) Autoconfiguration IPv4 Address.
+
+Now we are going to access the api container using the command:
 ```docker
 docker exec -it api bash
 ```
-This command redirect our terminal to api container terminal STDIN bash, it is only possible because the BASE IMAGE we used to create its container allows to do that, it is pre-configured.
 
-If we execute the command
-```
-ls -li
-```
-
-Now I am going to show you something you **will not** do in the real world, but it is good to know that you can. So, a container that is based on linux provides the capability to execute Linux commands, the base image we use offers the linux package manager *apt-get*, so we are going to install *vim* that is a Linux text editor and update our file, execute the fallowing commands
+And what I am going to show you know is not piratical in real world, but will put one more technique in your tool set.
+As we are using a Linux BASE IMAGE that provides bash for us, we can install programs within the container using Linux package manager *apt-get*, so we are going to install *vim* that is a Linux text editor and update our file, executing the fallowing commands
 ```
 apt-get update
 apt-get install vim
 ```
 
-Once we have *vim* installed we can edit the [appsettings.json](https://github.com/DonRamaral/training-kubernetes-introduction/blob/master/stateless-api/Voter.Api/appsettings.json) using the command
+Once we have *vim* installed we can edit the [appsettings.json](https://github.com/DonRamaral/training-kubernetes-introduction/blob/master/stateless-api/Voter.Api/appsettings.json) that in within our api container using the command:
 ```
 vim appsettings.json
 ```
 
-Before we start writing things we need to press the key **i** that tells vim we want to edit that text file, then we can use the arrow keys to move until the place we want to edit, go to ConnectionString and replace *localhost* by the IP Address we got previously.
+To write in a file using vim, you need to press the key **i** that tells vim we want to enter in the INSERT mode, then we can use the arrow keys to move until the place we want to edit, go to *ConnectionString* and replace *localhost* by the IP Address we took note previously.
 
-Once you finish the edditing you can pres *Esc* that we exit from insert mode (edit mode) and then type *:wq!* that tells *vim* to write (save) and quite.
+Once you finish editing you can pres *Esc* to exit from INSERT mode and then type *:wq!* that tells *vim* to write (save) and quite from vim.
 
-If you have done something wrong you can always type *Esc* and then type *:q!*, so you quit without save.
-
-As I told you, it is not something you should do in production environment but it is always good to know what are you options right?!
-
-To quit the container terminal type
-```
-exit
-```
+**Note:** If you have done something wrong you can always type *Esc* and then type *:q!*, so you quit fro vim without save you changes.
 
 Don't forget to restart the container so .Net can load the new settings
 ```
