@@ -1,3 +1,16 @@
+# Summary
+So far, we have learned a lot of new stuffs related to Containers and Docker itself, now it is time to use this knowledge to set up the Demo App running in your local machine.
+
+## Architecture
+
+The project is very simple, it is a Vote App where you can register a question and users can anonymously vote "yes" or "no" as an answer to the question. The Web UI was create using Angular 8 and the Web API using .Net Core that persists data in a Mongo instance.
+
+The next steps are going to guide you through the configuration steps to run the application, good luck!
+
+## Configure Mongo instance
+
+---------------------------------------------------------------------- 
+
 The demo application is composed by two projects, the first one is the stateless-app that is an Angular application and the second one is the stateless-api that is a .Net Core Web API application.
 
 So, lets plan our deploys, the first thing we are going to notice is that the Angular App contains a configuration file that can be find [here](https://github.com/DonRamaral/training-kubernetes-introduction/blob/master/stateless-app/src/assets/config/app.config.json) and contains the port where we will find the api running.
