@@ -54,7 +54,7 @@ You can use get with every resource we have in Kubernetes so you will obtain a l
 kubectl get pods --all-namespaces
 ```
 
-## Exposing POD
+## Exposing PODs
 So, if you have create a POD using a Deployment or a YAML file you can only access it after expose it. To do so Kubernetes has a Controller called [Service](https://kubernetes.io/docs/concepts/services-networking/service/). Now we are going to open a text editor and create Service.yaml in the Demo directory that was created previously in this training.
 ```yaml
 apiVersion: v1
