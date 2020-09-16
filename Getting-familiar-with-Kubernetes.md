@@ -87,8 +87,16 @@ To remove a service you can execute the command:
 ```kubernetes
 kubectl delete service ws-service -n demo
 ```
+or
+```kubernetes
+kubectl delete -f .\service.yaml
+```
 
 And to remove a deployment you can use the command:
 ```kubernetes
 kubectl delete deployment web-server -n demo
+```
+or
+```kubernetes
+kubectl delete -f .\pod.yaml
 ```
