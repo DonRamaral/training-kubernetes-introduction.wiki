@@ -20,27 +20,27 @@ To create Mongo container execute the command
 docker run --name mongo -it -d --restart always -p 27017:27017 mongo
 ```
 Parameter list:
--**-it**: For interactive processes (like a shell), you must use **-i -t** together in order to allocate a tty for the container process. **-i -t** is often written **-it**
--**-d**: Run container in background and print its ID.
--**--name: Container name.
--**-p: Publish a container's port(s) to the host, what is at left from : is how you access it from your host machine and at right is the port docker uses internally in that container. You can have this parameter repeated multiple times.
--**mongo**: the last thing you type is the image:tag you want to use.
+- **-it**: For interactive processes (like a shell), you must use **-i -t** together in order to allocate a tty for the container process. **-i -t** is often written **-it**
+- **-d**: Run container in background and print its ID.
+- **--name: Container name.
+- **-p: Publish a container's port(s) to the host, what is at left from : is how you access it from your host machine and at right is the port docker uses internally in that container. You can have this parameter repeated multiple times.
+- **mongo**: the last thing you type is the image:tag you want to use.
 
-You can see the -it attribute that instructs the container to Keep STDIN open even if not attached, that is because this container provides a manner to access its command line and execute commands
+### Access mongo container
+We will need to access the mongo container to create some data that our application is going to use, to do so execute the command:
+```docker
+docker exec -it mongo bash
+```
 
-If everything went well you know have a Mongo Container up and running, so lets access it
-
-docker exec -it mongo bash 
-This command redirects our console to bash STDIN mongo's container
-
+### Create data
 The fallowing commands are going to execute mongo CLI and create a new Database called Demo, a Collection called Users insert some users and select it all
-
+```mongo
 mongo
-use Demo
-db.Users.insert({name: 'Jhon'})
-db.Users.insert({name: 'Mary'})
-db.Users.find(users => true)
-
+use Vote
+db.Questions.insert({text: 'Do you want to learn about NoSQL databases?', yes: 0, no: 0})
+db.Questions.insert({text: 'Do you know what is a Docker Image?', yes: 0, no: 0})
+db.Questions.find(questions=> true)
+```
 ---------------------------------------------------------------------- 
 
 The demo application is composed by two projects, the first one is the stateless-app that is an Angular application and the second one is the stateless-api that is a .Net Core Web API application.
