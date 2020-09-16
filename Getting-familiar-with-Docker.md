@@ -91,3 +91,22 @@ docker build -t nginx:custom .
 Parameter list:
 - **-t**: It is the name:tag you want to create to your image
 - **.**: Instructs docker that the Dockerfile is in the same directory we are executing the command, otherwise you can specify the full path of the Dockerfile
+
+### List Images
+You can list your images using the [docker images](https://docs.docker.com/engine/reference/commandline/images/) command as fallowing:
+```docker
+docker images
+```
+
+### Remove Images
+You can also remove an image using [docker rmi](https://docs.docker.com/engine/reference/commandline/rmi/) as fallowing:
+```docker
+docker rmi nginx:custom
+```
+
+### Create a new container using my own Image
+
+It is the same command we have executed previously bu now we are going to provide our new Image
+```docker
+docker run -d --name web-server -p 8080:80 nginx:custom
+```
