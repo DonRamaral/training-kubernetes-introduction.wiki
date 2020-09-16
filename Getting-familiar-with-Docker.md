@@ -42,7 +42,8 @@ Parameters explanation:
 - **--name**: Container name.
 - **-p**: Publish a container's port(s) to the host, what is at left from : is how you access it from your host machine and at right is the port docker uses internally in that container. You can have this parameter repeated multiple times.
 - **nginx:1.17.1-alpine**: the last thing you type is the *image:tag* you want to use.
-Here we are running a new container called web-server that redirects http://localhost:8080 request to port 80 within the container.
+
+Access your contianer in http://localhost:8080 to see Nginx working.
 
 To know more about docker run parameters you can run the command:
 ```docker
