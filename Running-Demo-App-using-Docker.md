@@ -52,20 +52,20 @@ docker exec -it api bash
 This command redirect our terminal to api container terminal STDIN bash, it is only possible because the BASE IMAGE we used to create its container allows to do that, it is pre-configured.
 
 If we execute the command
-'''
+```
 ls -li
-'''
+```
 
 Now I am going to show you something you **will not** do in the real world, but it is good to know that you can. So, a container that is based on linux provides the capability to execute Linux commands, the base image we use offers the linux package manager *apt-get*, so we are going to install *vim* that is a Linux text editor and update our file, execute the fallowing commands
-'''
+```
 apt-get update
 apt-get install vim
-'''
+```
 
 Once we have *vim* installed we can edit the [appsettings.json](https://github.com/DonRamaral/training-kubernetes-introduction/blob/master/stateless-api/Voter.Api/appsettings.json) using the command
-'''
+```
 vim appsettings.json
-'''
+```
 
 Before we start writing things we need to press the key **i** that tells vim we want to edit that text file, then we can use the arrow keys to move until the place we want to edit, go to ConnectionString and replace *localhost* by the IP Address we got previously.
 
