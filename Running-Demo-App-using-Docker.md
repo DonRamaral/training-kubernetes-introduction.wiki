@@ -57,24 +57,30 @@ FROM nginx:1.17.1-alpine                                                        
 COPY nginx.conf /etc/nginx/nginx.conf                                            # Copies a nginx.conf we have create to indicate how nginx is going to work to /etc/nginx/ containers directory
 COPY --from=build /usr/src/app/dist/stateless-app /usr/share/nginx/html          # Gets all the files that are in build stage within the directory /usr/src/app/dist/stateless-app to the new stage directory /usr/share/nginx/html
 ```
+At this stage I a considering you have downloaded the project already, if don't go ahead and do so.
 
-
-So, move your console to the root folder and execute the command
+### Build vote-app image
+Move you console entry point to [stateless-app] (https://github.com/DonRamaral/training-kubernetes-introduction/tree/master/stateless-app) and execute command:
 ```docker
 docker build -t vote-app .
 ```
-It is going to take a while to finish this command, but at the end there will be a Docker Image with all the necessary files to run the Angular Application.
+This command is going to take a while to finish, so be patient.
 
-Now we have the Image lets create a container
+### Create vote=app Container
+Once you have the image you can create the container using the command:
 ```docker
 docker run --name app -d -p 8085:80 vote-app
 ```
-There is one more thing, this Angular app gets the API URL from [app.config.json](https://github.com/DonRamaral/training-kubernetes-introduction/blob/master/stateless-app/src/assets/config/app.config.json) and we need to update its value to the one where we are going to publish our API, to do that we can use the [docker cp](https://docs.docker.com/engine/reference/commandline/cp/) command, so that you can copy a file from your local machine to a container folder. So, create a new app.config.json file and replace its url to *http://localhost:8086* then move the console to the directory where it is and run
+At this point you are already familiar with the parameters we are using.
+
+### Updating configuration files
+This Angular app fetches the API URL from [app.config.json](https://github.com/DonRamaral/training-kubernetes-introduction/blob/master/stateless-app/src/assets/config/app.config.json) and we need to update its value to use the url where we are going to publish our API. To do that we can use the [docker cp](https://docs.docker.com/engine/reference/commandline/cp/) command, so that you can copy a file from your local machine to a container folder. 
+
+So, move you console entry to the DEMO directory you have create at the beginning of this training and  **create a new app.config.json** file replacing the url to *http://localhost:8086* the run the command:
 ```
 docker cp .\app.config.json app:/usr/share/nginx/html/assets/config
 ```
-The above command is copping an app.config.json into a container named *app* within the directory */usr/share/nginx/html/assets/config*
-
+The above command is copping the app.config.json file from your local machine into a container named *app* within the directory */usr/share/nginx/html/assets/config*
 
 ## Deploy .Net Core Web API
 
