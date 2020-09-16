@@ -84,3 +84,14 @@ kubectl create -f .\service.yaml
   ipconfig
   ```
   So we can access the web-server through the url http://[IP Address]:30888
+
+## Removing resources
+To remove a service you can execute the command:
+```kubernetes
+kubectl delete service ws-service -n demo
+```
+
+And to remove a deployment you can use the command:
+```kubernetes
+kubectl delete deployment web-server -n demo
+```
