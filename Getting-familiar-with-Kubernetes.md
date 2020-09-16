@@ -34,15 +34,10 @@ spec:
     - name: web-server
       image: nginx:1.17.1-alpine
 ```
-save the file as pod.yaml and execute the command within the demo directory to create the service:
+save the file as pod.yaml and execute the command within the demo directory to create the pod:
 ```kubernetes
 kubectl create -f .\pod.yaml
 ```
-
-
-Now we have create not one but two controllers one Deployment and one POD.
-
-**Note**: Kubernetes wont let you access the pod unless you have configure a service, yet pods can communicate between each other with no service create.
 
 ## Get a list of resources
 Kubernetes offers the *get* command to list resources, so to list the POD that was create we can use the command:
@@ -79,6 +74,7 @@ save the file as service.yaml and execute the command within the demo directory 
 kubectl create -f .\service.yaml
 ```
 **Notes**: 
+- Kubernetes finds the pod using label selectors, when you have created the pod you have created a label *app: web-server*, this combined with the property *selector* within the service.yaml helps Kubernetes to track resources.
 - Kubernetes works with a specific port range for type *nodePort* that is from 30000 to 32767 you can read more about (here)[https://kubernetes.io/docs/concepts/services-networking/service/#nodeport].
 - we need to run to get the thernet adapter vEthernet (KubernetesNAT) or Ethernet adapter vEthernet (DockerNAT) Autoconfiguration IPv4 Address:
   ```
