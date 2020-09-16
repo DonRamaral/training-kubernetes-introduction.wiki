@@ -23,7 +23,7 @@ There is one more thing, this Angular app gets the API URL from [app.config.json
 ```
 docker cp .\app.config.json app:/usr/share/nginx/html/assets/config
 ```
-The above command is copping a appsettings.json to a container named *api* within the directory *app/*
+The above command is copping an app.config.json into a container named *app* within the directory */usr/share/nginx/html/assets/config*
 
 
 ## Deploy .Net Core Web API
