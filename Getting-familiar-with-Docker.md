@@ -41,7 +41,7 @@ Here we are running a new container called web-server that redirects http://loca
 Parameters explanation:
 - **-d**: Run container in background and print its ID.
 - **--name**: Container name.
-- **p**: Publish a container's port(s) to the host, what is at left from : is how you access it from your host machine and at right is the port docker uses internally in that container. You can have this parameter repeated multiple times.
+- **-p**: Publish a container's port(s) to the host, what is at left from : is how you access it from your host machine and at right is the port docker uses internally in that container. You can have this parameter repeated multiple times.
 - **nginx:1.17.1-alpine**: the last thing you type is the *image:tag* you want to use.
 
 To know more about docker run parameters you can run the command:
