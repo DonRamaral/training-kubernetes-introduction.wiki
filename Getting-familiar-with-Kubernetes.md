@@ -87,6 +87,10 @@ If you want to inspect a resource you can use the *describe* command in the desi
 ```kubernetes
 kubectl describe pod web-server -n demo
 ```
+or
+```kubernetes
+kubectl describe service ws-service -n demo
+```
 
 ## Deleting resources
 To delete a service you can execute the command:
