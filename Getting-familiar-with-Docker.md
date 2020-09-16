@@ -76,3 +76,8 @@ Docker knows the steps to create your image using a Dockerfile, it is a plain te
 FROM nginx:1.17.1-alpine
 COPY Index.html /usr/share/nginx/html
 ```
+Instruction list:
+- **FROM**: Inform what is the BASE IMAGE
+- **COPY**: copy file *Index.html* that is in the same directory where we are executing the command to */usr/share/nginx/html* directory within the container.
+
+In this case the */usr/share/nginx/html* is where Nginx will redirect us when we perform a request to port 80.
