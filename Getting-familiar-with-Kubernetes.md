@@ -33,3 +33,23 @@ Parameter list:
 - **--image=**: Specifies the image we are going to use in our POD
 - **-n**: Specifies the namespace
 - **web-server**: In this case is the name of our deployment and it also will be used as the POD name
+
+Now we have create not one but two controllers one Deployment and one POD.
+
+## Get a list of resources
+Kubernetes offers the get command to list resources, so we are going to list the deployment we have just create using the command:
+```kubernetes
+kubectl get deployments -n demo
+```
+
+To get the POD that was create we can use the command:
+```kubernetes
+kubectl get pods -n demo
+```
+
+You can use get with every resource we have in Kubernetes so you will obtain a list, if you want to list all resources regardless namespace you can use the --all-namespaces attribute like:
+```kubernetes
+kubectl get pods --all-namespaces
+```
+
+
