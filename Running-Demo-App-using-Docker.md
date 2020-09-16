@@ -41,18 +41,23 @@ db.Questions.insert({text: 'Do you want to learn about NoSQL databases?', yes: 0
 db.Questions.insert({text: 'Do you know what is a Docker Image?', yes: 0, no: 0})
 db.Questions.find(questions=> true)
 ```
----------------------------------------------------------------------- 
 
-The demo application is composed by two projects, the first one is the stateless-app that is an Angular application and the second one is the stateless-api that is a .Net Core Web API application.
+## Deploying the Web UI Angular App (stateless-app)
 
-So, lets plan our deploys, the first thing we are going to notice is that the Angular App contains a configuration file that can be find [here](https://github.com/DonRamaral/training-kubernetes-introduction/blob/master/stateless-app/src/assets/config/app.config.json) and contains the port where we will find the api running.
+In the [stateless-app] (https://github.com/DonRamaral/training-kubernetes-introduction/tree/master/stateless-app) we are going to find the Dockerfile used to build our Image, It is a multi stage process that I am going to explain really fast:
+```dockerfile
+FROM node:12.7-alpine AS build                                                   # Defines the base image and creates a stage called build
+WORKDIR /usr/src/app                                                             # Moves to a work directory /usr/src/app 
+COPY package.json package-lock.json ./                                           # Copy the package.json to the directory we just moved
+RUN npm install                                                                  # Execute the npm install command so download the packages necessary to run the application
+COPY . .                                                                         # Copy everything that is in folder that is running this command to the directory where the container is
+RUN npm run build                                                                # builds the application
 
-The .Net Core Web API application also container a configuration file that ca be find [here](https://github.com/DonRamaral/training-kubernetes-introduction/blob/master/stateless-api/Voter.Api/appsettings.json) and contains instructions to access Mongo, besides that the application needs an environment variable named ALLOWED_ORIGIN where we are going to provide the Angular APP url.
+FROM nginx:1.17.1-alpine                                                         # Defines the base image of the new stage
+COPY nginx.conf /etc/nginx/nginx.conf                                            # Copies a nginx.conf we have create to indicate how nginx is going to work to /etc/nginx/ containers directory
+COPY --from=build /usr/src/app/dist/stateless-app /usr/share/nginx/html          # Gets all the files that are in build stage within the directory /usr/src/app/dist/stateless-app to the new stage directory /usr/share/nginx/html
+```
 
-
-## Deploy Angular App
-
-In the [root folder] (https://github.com/DonRamaral/training-kubernetes-introduction/tree/master/stateless-app) of our Angular App we are going to find a [Dockerfile](https://github.com/DonRamaral/training-kubernetes-introduction/blob/master/stateless-app/Dockerfile) containing instruction to docker create the Image of our application.
 
 So, move your console to the root folder and execute the command
 ```docker
