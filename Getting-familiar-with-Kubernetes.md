@@ -20,31 +20,32 @@ kubectl create namespace demo
 ```
 
 ## Run my first POD
-Now we are going to create POD first POD, you can find what are [Pods](https://kubernetes.io/docs/concepts/workloads/pods/) in Kubernetes Documentation.
-To do so, we can create a YAML file as you can see in the documentation or we can use the *create deployment* command that is going to create a pod for us. 
-
-[Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) are Kubernetes Controllers that provides a declarative way to configure pods. So lets execute the command:
-```kubernetes
-kubectl create deployment --image=nginx:1.17.1-alpine -n demo web-server
+You can see the [Pods](https://kubernetes.io/docs/concepts/workloads/pods/) definition in Kubernetes Documentation. Now we are going to open a text editor and create pod.yaml in the Demo directory that was created previously in this training.
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web-server
+  namespace: demo
+  labels:
+    app: web-server
+spec:
+  containers:
+    - name: web-server
+      image: nginx:1.17.1-alpine
 ```
-Parameter list:
-- **create**: Action we want to execute
-- **deployment**: Kind of controller we are creating
-- **--image=**: Specifies the image we are going to use in our POD
-- **-n**: Specifies the namespace
-- **web-server**: In this case is the name of our deployment and it also will be used as the POD name
+save the file as pod.yaml and execute the command within the demo directory to create the service:
+```kubernetes
+kubectl create -f .\pod.yaml
+```
+
 
 Now we have create not one but two controllers one Deployment and one POD.
 
 **Note**: Kubernetes wont let you access the pod unless you have configure a service, yet pods can communicate between each other with no service create.
 
 ## Get a list of resources
-Kubernetes offers the *get* command to list resources, so we are going to list the deployment we have just create using the command:
-```kubernetes
-kubectl get deployments -n demo
-```
-
-To get the POD that was create we can use the command:
+Kubernetes offers the *get* command to list resources, so to list the POD that was create we can use the command:
 ```kubernetes
 kubectl get pods -n demo
 ```
