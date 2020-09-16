@@ -5,7 +5,7 @@ You can fallow the steps in the sidebar or listed bellow to start learning the b
 List of content:
 
 1. [Understanding Containers and Docker](https://github.com/DonRamaral/training-kubernetes-introduction/wiki/Understanding-Containers-and-Docker)
-2. [Docker Images and my First Container](https://github.com/DonRamaral/training-kubernetes-introduction/wiki/Docker-Images-and-my-First-Container)
+2. [Getting familiar with Docker](https://github.com/DonRamaral/training-kubernetes-introduction/wiki/Getting-familiar-with-Docker)
 3. [Mongo Container](https://github.com/DonRamaral/training-kubernetes-introduction/wiki/Mongo-Container)
 4. [Running Demo App using Docker](https://github.com/DonRamaral/training-kubernetes-introduction/wiki/Running-Demo-App-using-Docker)
 5. 
