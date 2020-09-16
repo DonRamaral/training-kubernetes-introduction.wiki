@@ -37,12 +37,12 @@ Lets use the image we just pulled and execute the [docker run](https://docs.dock
 ```docker
 docker run -d --name web-server -p 8080:80 nginx:1.17.1-alpine
 ```
-Here we are running a new container called web-server that redirects http://localhost:8080 request to port 80 within the container.
 Parameters explanation:
 - **-d**: Run container in background and print its ID.
 - **--name**: Container name.
 - **-p**: Publish a container's port(s) to the host, what is at left from : is how you access it from your host machine and at right is the port docker uses internally in that container. You can have this parameter repeated multiple times.
 - **nginx:1.17.1-alpine**: the last thing you type is the *image:tag* you want to use.
+Here we are running a new container called web-server that redirects http://localhost:8080 request to port 80 within the container.
 
 To know more about docker run parameters you can run the command:
 ```docker
