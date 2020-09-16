@@ -35,7 +35,7 @@ Lets use the image we just pulled and execute the [docker run](https://docs.dock
 ```docker
 docker run -d --name web-server -p 8080:80 nginx:1.17.1-alpine
 ```
-Parameters explanation:
+Parameters list:
 - **-d**: Run container in background and print its ID.
 - **--name**: Container name.
 - **-p**: Publish a container's port(s) to the host, what is at left from : is how you access it from your host machine and at right is the port docker uses internally in that container. You can have this parameter repeated multiple times.
@@ -81,3 +81,13 @@ Instruction list:
 - **COPY**: copy file *Index.html* that is in the same directory where we are executing the command to */usr/share/nginx/html* directory within the container.
 
 In this case the */usr/share/nginx/html* is where Nginx will redirect us when we perform a request to port 80.
+
+
+### Build Image
+The (docker build)[https://docs.docker.com/engine/reference/commandline/build/] command is used to create our Image, so execute the command:
+```docker
+docker build -t custom-web-server .
+```
+Parameter list:
+- **-t**: Your Image tag
+- **.**: Instructs docker that the Dockerfile is in the same directory we are executing the command, otherwise you can specify the full path of the Dockerfile
