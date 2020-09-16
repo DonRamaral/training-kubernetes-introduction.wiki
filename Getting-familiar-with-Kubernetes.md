@@ -5,3 +5,31 @@ First thing first, we need to (Enable Kubernetes)[https://docs.docker.com/docker
 kubectl config get-contexts
 kubectl config use-context docker-desktop
 ```
+This commands will set our context to docker-desktop so we can use *kubectl* that is the Kubernetes CLI within the context environment.
+
+## First commands
+Once everything is up and running properly as mentioned in previous section, you should be able to use kubectl to interact with Kubernetes. Checkout your Kubernetes version using the command:
+```kubernetes
+kubectl version
+```
+
+## Create a namespace
+You can find [Namespaces](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/) in Kubernetes documentation, it will help us isolate our demo from other application running in the cluster, so lets execute the command to create a new namespace:
+```kubernetes
+kubectl create namespace demo
+```
+
+## Run my first POD
+Now we are going to create POD first POD, you can find what are [Pods](https://kubernetes.io/docs/concepts/workloads/pods/) in Kubernetes Documentation.
+To do so, we can create a YAML file as you can see in the documentation or we can use the *create deployment* command that is going to create a pod for us. 
+
+[Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) are Kubernetes Controllers that provides a declarative way to configure pods. So lets execute the command:
+```kubernetes
+kubectl create deployment --image=nginx:1.17.1-alpine -n demo web-server
+```
+Parameter list:
+- **create**: Action we want to execute
+- **deployment**: Kind of controller we are creating
+- **--image=**: Specifies the image we are going to use in our POD
+- **-n**: Specifies the namespace
+- **web-server**: In this case is the name of our deployment and it also will be used as the POD name
