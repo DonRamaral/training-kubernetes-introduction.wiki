@@ -17,8 +17,14 @@ It is going to take a while to finish this command, but at the end there will be
 
 Now we have the Image lets create a container
 ```docker
-docker run -d --name app -p 44365:80 vote-app
+docker run --name app -d -p 8085:80 vote-app
 ```
+There is one more thing, this Angular app gets the API URL from [app.config.json](https://github.com/DonRamaral/training-kubernetes-introduction/blob/master/stateless-app/src/assets/config/app.config.json) and we need to update its value to the one where we are going to publish our API, to do that we can use the [docker cp](https://docs.docker.com/engine/reference/commandline/cp/) command, so that you can copy a file from your local machine to a container folder. So, create a new app.config.json file and replace its url to *http://localhost:80366* then move the console to the directory where it is and run
+```
+docker cp .\app.config.json app:/usr/share/nginx/html/assets/config
+```
+The above command is copping a appsettings.json to a container named *api* within the directory *app/*
+
 
 ## Deploy .Net Core Web API
 
@@ -39,7 +45,7 @@ if we take a look at [appsettings.json](https://github.com/DonRamaral/training-k
 ```
 ipconfig
 ```
-Ang get the Ethernet adapter vEthernet (KubernetesNAT) or Ethernet adapter vEthernet (DockerNAT) Autoconfiguration IPv4 Address, once you have it **replace** the localhost value by the IP Address.
+Then get the Ethernet adapter vEthernet (KubernetesNAT) or Ethernet adapter vEthernet (DockerNAT) Autoconfiguration IPv4 Address, once you have it **replace** the localhost value by the IP Address.
 
 Instead of build a new image we are going to use the [docker cp](https://docs.docker.com/engine/reference/commandline/cp/) command, so that you can copy a file from your local machine to a container folder, move the console to the directory where is the new appsettings.json and run
 ```
