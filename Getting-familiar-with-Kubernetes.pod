@@ -59,19 +59,34 @@ then execute the command within the Demo directory to create the pod:
 kubectl create -f .\pod.yaml
 ```
 
-## Get a list of resources
-Kubernetes offers the *get* command to list resources, so to list the POD that was create we can use the command:
+### YAML explanation
+
+1. At the beginning we are defining the resource and its metadata as explained previously
+2. Then starts the *spec* configuration block where we are defining the container *name* and *image* that will be used to create the container
+3. Not every YAML has a spec configuration block as you will see in the future
+
+## Listing resources
+Kubernetes offers the *get* command to list resources, you can use this to list every kind of resource as long as you know the name.
+So to list the POD that was create we can use the command:
 ```kubernetes
 kubectl get pods -n demo
 ```
 
-You can use get with every resource we have in Kubernetes so you will obtain a list, if you want to list all resources regardless namespace you can use the --all-namespaces attribute like:
+If you don't specify the target namespace using *-n* attribute, the default will be *default*, git a try and execute:
+```kubernetes
+kubectl get pods
+```
+
+If you want to list all resources regardless namespace you can use the --all-namespaces attribute like:
 ```kubernetes
 kubectl get pods --all-namespaces
 ```
 
-## Exposing PODs
-So, if you have create a POD using a Deployment or a YAML file you can only access it after expose it. To do so Kubernetes has a Controller called [Service](https://kubernetes.io/docs/concepts/services-networking/service/). Now we are going to open a text editor and create Service.yaml in the Demo directory that was created previously in this training.
+## Services
+Kubernetes has its own network, that means every POD you create wont be available outside of Kubernetes network unless you create a Service to expose it. There are different kinds of Services each one with specific characteristics, you can learn more about services in Kubernetes [documentaiton](https://kubernetes.io/docs/concepts/services-networking/service/).
+
+## Create a Service to expose web-server POD
+Now we are going to open a text editor and create service.yaml in the Demo directory that was created previously in this training with the fallowing content:
 ```yaml
 apiVersion: v1
 kind: Service
@@ -93,14 +108,22 @@ save the file as service.yaml and execute the command within the demo directory 
 ```kubernetes
 kubectl create -f .\service.yaml
 ```
-**Notes**: 
-- Kubernetes finds the pod using label selectors, when you have created the pod you have created a label *app: web-server*, this combined with the property *selector* within the service.yaml helps Kubernetes to track resources.
-- Kubernetes works with a specific port range for type *nodePort* that is from 30000 to 32767 you can read more about (here)[https://kubernetes.io/docs/concepts/services-networking/service/#nodeport].
-- we need to run to get the thernet adapter vEthernet (KubernetesNAT) or Ethernet adapter vEthernet (DockerNAT) Autoconfiguration IPv4 Address:
-  ```
-  ipconfig
-  ```
-  So we can access the web-server through the url http://[IP Address]:30888
+
+### YAML explanation
+
+1. At the beginning we are defining the resource and its metadata as explained previously
+2. Then starts the *spec* configuration block where we are defining:
+  - **selector**: We are defining that this service will expose every container with the label *web-server*
+  - **ports**: This configuration block contains instructions to configure port
+3. At the end we have the *type* that is *NodePort*, that means the identified PODS will have an specific port that accepts external traffic and redirects it to the container
+  - Kubernetes works with a specific port range for type *nodePort* that is from 30000 to 32767 you can read more about it in the (documentation)[https://kubernetes.io/docs/concepts/services-networking/service/#nodeport].
+
+## Access web-server POD
+First we need to find out the Ethernet adapter vEthernet (KubernetesNAT) or Ethernet adapter vEthernet (DockerNAT) Autoconfiguration IPv4 Address using the command:
+```
+ipconfig
+```
+So we can access the web-server using the url http://[IP Address]:30888
 
 ## Describing resources
 If you want to inspect a resource you can use the *describe* command in the desired resource like:
@@ -130,3 +153,5 @@ or
 ```kubernetes
 kubectl delete -f .\pod.yaml
 ```
+
+You can also delete a namespace, just keep in mind that it will delete all resources within the namespace
