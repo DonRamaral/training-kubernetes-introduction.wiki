@@ -2,6 +2,10 @@
 
 Now we are familiar with what are POD and Services we can start learn some other concepts in order to deploy our Demo application. Before we proceed I must tell you that production environments uses other techniques to deploy applications on Kubernetes clusters and what we are about to do is focused on learning the basics and how to handle specific scenarios. good luck!
 
+## Configure your shell
+
+Before we proceed, to use local images when working with Docker Desktop + Kubernetes (minikube) we need to set a variable 
+
 ## Configure Mongo POD
 
 We need to create a POD running mongo, this POD will be accessed from other pods so we don't need to expose it using a service, that means we are going to write down the mongo.yml file in our Demo directory as we did in the previous samples:
@@ -85,7 +89,7 @@ metadata:
 spec:
   containers:
     - name: vote-app
-      image: vote-app
+      image: vote-app:v1
       volumeMounts:
         - name: config-vol
           mountPath: /usr/share/nginx/html/assets/config/app.config.json
@@ -170,7 +174,7 @@ metadata:
 spec:
   containers:
     - name: vote-api
-      image: vote-api
+      image: vote-api:v1
       volumeMounts:
         - name: config-vol
           mountPath: /app/app.config.json
