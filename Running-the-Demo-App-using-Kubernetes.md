@@ -90,6 +90,7 @@ spec:
   containers:
     - name: vote-app
       image: vote-app:v1
+      imagePullPolicy: IfNotPresent
       volumeMounts:
         - name: config-vol
           mountPath: /usr/share/nginx/html/assets/config/app.config.json
@@ -175,6 +176,7 @@ spec:
   containers:
     - name: vote-api
       image: vote-api:v1
+      imagePullPolicy: IfNotPresent
       volumeMounts:
         - name: config-vol
           mountPath: /app/app.config.json
