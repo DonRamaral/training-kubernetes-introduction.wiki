@@ -123,3 +123,64 @@ And then we can execute the create command:
 ```kubernetes
 kubectl create -f .\app-service.yaml
 ```
+
+## Deploying the .Net Core Web API (stateless-api/Voter.Api)
+
+I am assuming you have built the image from previous exercise, if you don't, click [here](https://github.com/DonRamaral/training-kubernetes-introduction/wiki/Running-the-Demo-App-using-Docker#deploying-the-net-core-web-api-stateless-apivoterapi) and fallow the instructions.
+
+### Creating ConfigMaps
+Now we are going to create a api-config.yaml file in the Demo directory with this content:
+```yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-config
+  namespace: demo
+data:
+  appsettings.json: '{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft": "Warning",
+      "Microsoft.Hosting.Lifetime": "Information"
+    }
+  },
+  "VoteDatabaseSettings": {
+    "QuestionsCollectionName": "Questions",
+    "ConnectionString": "mongodb://mongo-db",
+    "DatabaseName": "Vote"
+  }
+}'
+```
+And then we can execute the create command:
+```kubernetes
+kubectl create -f .\api-config.yaml
+```
+
+### Configure .Net Core Web API (stateless-api/Voter.Api)
+We are going to create the POD and once again we are going to mount a volume where the appsettings.json will be placed within the POD and replace the container file. Create a api.yaml file in the Demo directory with the content:
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: api
+  namespace: demo
+  labels:
+    kind: back-end
+spec:
+  containers:
+    - name: vote-api
+      image: vote-api
+      volumeMounts:
+        - name: config-vol
+          mountPath: /app/app.config.json
+          subPath: appsettings.json
+  volumes:
+    - name: config-vol
+      configMap:
+         name: api-config
+```
+And then we can execute the create command:
+```kubernetes
+kubectl create -f .\api.yaml
+```
