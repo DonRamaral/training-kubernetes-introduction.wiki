@@ -2,10 +2,6 @@
 
 Now we are familiar with what are POD and Services we can start learn some other concepts in order to deploy our Demo application. Before we proceed I must tell you that production environments uses other techniques to deploy applications on Kubernetes clusters and what we are about to do is focused on learning the basics and how to handle specific scenarios. good luck!
 
-## Configure your shell
-
-Before we proceed, to use local images when working with Docker Desktop + Kubernetes (minikube) we need to set a variable 
-
 ## Configure Mongo POD
 
 We need to create a POD running mongo, that means we are going to write down the mongo.yml file in our Demo directory as we did in the previous samples:
