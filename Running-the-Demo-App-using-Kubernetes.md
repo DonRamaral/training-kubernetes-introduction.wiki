@@ -209,5 +209,5 @@ spec:
 ```
 And then we can execute the create command:
 ```kubernetes
-kubectl create -f .\app-service.yaml
+kubectl create -f .\api-service.yaml
 ```
