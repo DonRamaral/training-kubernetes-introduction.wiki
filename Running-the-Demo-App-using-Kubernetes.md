@@ -183,7 +183,7 @@ spec:
           subPath: appsettings.json
       env:
         - name: ALLOWED_ORIGIN
-          value: http://169.254.84.70:30365
+          value: http://[Kubernetes IP Address]:30365
   volumes:
     - name: config-vol
       configMap:
@@ -193,6 +193,8 @@ And then we can execute the create command:
 ```kubernetes
 kubectl create -f .\api.yaml
 ```
+
+**Note**: Don't forget to replace the **[Kubernetes IP Address]** by Ethernet adapter vEthernet (KubernetesNAT) or Ethernet adapter vEthernet (DockerNAT) Autoconfiguration IPv4 Address.
 
 ### Expose .Net Core Web API (stateless-api/Voter.Api) POD
 As this pod will hosts the back-end container, we are going to expose it creating the api-service.yaml in the Demo directory with the fallowing content:
