@@ -187,3 +187,27 @@ And then we can execute the create command:
 ```kubernetes
 kubectl create -f .\api.yaml
 ```
+
+### Expose .Net Core Web API (stateless-api/Voter.Api) POD
+As this pod will hosts the back-end container, we are going to expose it creating the api-service.yaml in the Demo directory with the fallowing content:
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+    name: api-service
+    namespace: demo
+spec:
+    selector:
+        kind: back-end
+    ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+      name: http
+      nodePort: 30366
+    type: NodePort
+```
+And then we can execute the create command:
+```kubernetes
+kubectl create -f .\app-service.yaml
+```
