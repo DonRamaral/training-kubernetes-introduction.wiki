@@ -8,7 +8,7 @@ Before we proceed, to use local images when working with Docker Desktop + Kubern
 
 ## Configure Mongo POD
 
-We need to create a POD running mongo, this POD will be accessed from other pods so we don't need to expose it using a service, that means we are going to write down the mongo.yml file in our Demo directory as we did in the previous samples:
+We need to create a POD running mongo, that means we are going to write down the mongo.yml file in our Demo directory as we did in the previous samples:
 ```yaml
 apiVersion: v1
 kind: Pod
@@ -21,13 +21,39 @@ spec:
   containers:
     - name: mongo-instance
       image: mongo
+      ports:
+        - containerPort: 27017
 ```
 And then we can execute the create command:
 ```kubernetes
 kubectl create -f .\mongo.yaml
 ```
 
-### Access mongo container
+### Exposing Mongo POD
+As this pod needs to be accessed be the back-end, we are going to expose it creating the db-service.yaml in the Demo directory with the fallowing content:
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    kind: database
+  name: db-service
+  namespace: demo
+spec:
+  ports:
+  - port: 27017
+    protocol: TCP
+    targetPort: 27017
+  selector:
+    kind: database
+  type: ClusterIP
+```
+And then we can execute the create command:
+```kubernetes
+kubectl create -f .\db-service.yaml
+```
+
+### Access Mongo container
 Kubenetes also provides a manner to access a container that is using the [exec](https://kubernetes.io/docs/reference/generated/kubectl/kubectl-commands#exec) command:
 ```kubernetes
 kubectl exec --stdin --tty mongo-db -n demo -- /bin/bash
@@ -152,7 +178,7 @@ data:
   },
   "VoteDatabaseSettings": {
     "QuestionsCollectionName": "Questions",
-    "ConnectionString": "mongodb://mongo-db",
+    "ConnectionString": "mongodb://demo.db-service",
     "DatabaseName": "Vote"
   }
 }'
@@ -179,7 +205,7 @@ spec:
       imagePullPolicy: IfNotPresent
       volumeMounts:
         - name: config-vol
-          mountPath: /app/app.config.json
+          mountPath: /app/appsettings.json
           subPath: appsettings.json
       env:
         - name: ALLOWED_ORIGIN
