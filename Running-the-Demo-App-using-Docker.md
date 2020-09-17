@@ -62,8 +62,9 @@ At this stage I a considering you have downloaded the project already, if don't 
 ### Build vote-app image
 Move you console entry point to [stateless-app] (https://github.com/DonRamaral/training-kubernetes-introduction/tree/master/stateless-app) and execute command:
 ```docker
-docker build -t vote-app .
+docker build -t vote-app:v1 .
 ```
+Parameter list:
 This command is going to take a while to finish, so be patient.
 
 ### Create vote-app Container
@@ -112,7 +113,7 @@ ENTRYPOINT ["dotnet", "Voter.Api.dll"]                                     # Sta
 ### Build vote-api image
 Move you console entry point to [stateless-api/Voter.Api] (https://github.com/DonRamaral/training-kubernetes-introduction/tree/master/stateless-api/Voter.Api) and execute command:
 ```docker
-docker build -t vote-api .
+docker build -t vote-api:v1 .
 ```
 This command is going to take a while to finish, so be patient.
 
