@@ -66,7 +66,7 @@ metadata:
   namespace: demo
 data:
   app.config.json: '{
-    "apiUrl": "https://demo.api-service"
+    "apiUrl": "https://[Kubernetes IP Address]:30366"
 }'
 ```
 And then we can execute the create command:
@@ -74,7 +74,7 @@ And then we can execute the create command:
 kubectl create -f .\app-config.yaml
 ```
 
-**Note**: You may have noticed this url https://demo.api-service, as you can see we are not using http://localhost:port because Kubernetes has its own service discovery and DNS service, what means whenever we create a new service Kubernetes creates an internal DNS know by Kubernetes network only where you can access that server using http://**[service-namespace]**:**[service-name]**.
+**Note**: Don't forget to replace the **[Kubernetes IP Address]** by Ethernet adapter vEthernet (KubernetesNAT) or Ethernet adapter vEthernet (DockerNAT) Autoconfiguration IPv4 Address.
 
 ### Configure Angular App (stateless-app) POD
 Now I will introduce you to a technique were we create a new POD with a volume, that is a directory within a POD and then use this volume to replace a file within a container, so we are going to create the app.yaml file with this content:
