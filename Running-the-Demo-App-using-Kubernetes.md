@@ -247,7 +247,7 @@ kubectl create -f .\api-service.yaml
 ## Explain
 
 In case you are curious about some parameter or configuration, Kubernetes offers the *explain* command to help you with that.
-Its usage is very simple, you need to specify the path what you want to know, lets say that you want to know what is a volumeMounts, you just execute the command:
+Its usage is very simple, you need to specify the path of what you want to know, lets say that you want to know more about what is a *volumeMounts*, you just execute the command:
 ```kubernetes
 kubectl explain pod.spec.containers.volumeMounts 
 ```
