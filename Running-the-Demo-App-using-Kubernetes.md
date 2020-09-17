@@ -71,7 +71,7 @@ Once again, the fallowing commands are going to execute mongo CLI and create a n
 ```
 mongo
 use Vote
-db.Questions.insert({text: 'Do you want to learn about NoSQL databases?', yes: 0, no: 0})
+db.Questions.insert({Text: 'Do you want to learn about NoSQL databases?', yes: 0, no: 0})
 db.Questions.insert({text: 'Do you know what is a Docker Image?', yes: 0, no: 0})
 db.Questions.find(questions=> true)
 ```
