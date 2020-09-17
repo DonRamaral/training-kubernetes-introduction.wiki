@@ -44,7 +44,7 @@ db.Questions.find(questions=> true)
 
 ## Deploying the Web UI Angular App (stateless-app)
 
-In the [stateless-app] (https://github.com/DonRamaral/training-kubernetes-introduction/tree/master/stateless-app) we are going to find the Dockerfile used to build our Image, It is a multi stage process that I am going to explain really fast:
+In the [stateless-app](https://github.com/DonRamaral/training-kubernetes-introduction/tree/master/stateless-app) we are going to find the Dockerfile used to build our Image, It is a multi stage process that I am going to explain really fast:
 ```dockerfile
 FROM node:12.7-alpine AS build                                                   # Defines the base image and creates a stage called build
 WORKDIR /usr/src/app                                                             # Moves to a work directory /usr/src/app 
