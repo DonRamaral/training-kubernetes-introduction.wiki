@@ -175,6 +175,9 @@ spec:
         - name: config-vol
           mountPath: /app/app.config.json
           subPath: appsettings.json
+      env:
+        - name: ALLOWED_ORIGIN
+          value: http://169.254.84.70:30365
   volumes:
     - name: config-vol
       configMap:
