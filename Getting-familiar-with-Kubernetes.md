@@ -14,13 +14,18 @@ kubectl version
 ```
 
 ## Create a namespace
-You can find [Namespaces](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/) in Kubernetes documentation, it will help us isolate our demo from other application running in the cluster, so lets execute the command to create a new namespace:
+Namespaces works as Virtual Clusters, what means it help you to isolate applications one from another, so you can configure your application without care about make some other application within the cluster stop to work. You can learn more about [Namespaces](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/) in Kubernetes documentation, lets create the namespace using the command:
 ```kubernetes
 kubectl create namespace demo
 ```
 
+## PODs
+Pods are the smallest deployable units of computing that you can create and manage in Kubernetes.
+
+A Pod (as in a pod of whales or pea pod) is a group of one or more containers, with shared storage/network resources, and a specification for how to run the containers. You can learn more about PODs in Kubernetes (documentation)[https://kubernetes.io/docs/concepts/workloads/pods/], this definition was taken from there.
+
 ## Run my first POD
-You can see the [Pods](https://kubernetes.io/docs/concepts/workloads/pods/) definition in Kubernetes Documentation. Now we are going to open a text editor and create pod.yaml in the Demo directory that was created previously in this training.
+Now we are going to open a text editor and create a pod.yaml file in the Demo directory that was created previously in this training.
 ```yaml
 apiVersion: v1
 kind: Pod
@@ -34,7 +39,7 @@ spec:
     - name: web-server
       image: nginx:1.17.1-alpine
 ```
-save the file as pod.yaml and execute the command within the demo directory to create the pod:
+then execute the command within the Demo directory to create the pod:
 ```kubernetes
 kubectl create -f .\pod.yaml
 ```
