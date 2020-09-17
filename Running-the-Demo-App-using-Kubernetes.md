@@ -97,3 +97,27 @@ And then we can execute the create command:
 ```kubernetes
 kubectl create -f .\app.yaml
 ```
+
+### Expose Angular App (stateless-app) POD
+Previously we have learned that pods exposes containers within Kubernetes internal network, if we don't we are learning now. As this pod will hosts the front-end container, we are going to expose it creating the app-service.yaml in the Demo directory with the fallowing content:
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+    name: app-service
+    namespace: demo
+spec:
+    selector:
+        kind: front-end
+    ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+      name: http
+      nodePort: 30365
+    type: NodePort
+```
+And then we can execute the create command:
+```kubernetes
+kubectl create -f .\app-service.yaml
+```
