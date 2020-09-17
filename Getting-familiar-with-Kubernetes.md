@@ -5,7 +5,7 @@ First thing first, we need to [Enable Kubernetes](https://docs.docker.com/docker
 kubectl config get-contexts
 kubectl config use-context docker-desktop
 ```
-This commands will set our context to docker-desktop so we can use *kubectl* that is the Kubernetes CLI within the context environment.
+These commands will set our context to docker-desktop so we can use *kubectl* that is the Kubernetes CLI within the context environment.
 
 ## First commands
 Once everything is up and running properly as mentioned in previous section, you should be able to use kubectl to interact with Kubernetes. Checkout your Kubernetes version using the command:
