@@ -178,7 +178,7 @@ data:
   },
   "VoteDatabaseSettings": {
     "QuestionsCollectionName": "Questions",
-    "ConnectionString": "mongodb://demo.db-service",
+    "ConnectionString": "mongodb://db-service:27017",
     "DatabaseName": "Vote"
   }
 }'
@@ -187,6 +187,8 @@ And then we can execute the create command:
 ```kubernetes
 kubectl create -f .\api-config.yaml
 ```
+
+**Note**: Note that we are using the service name as the mongo connection string "mongodb://db-service:27017", you can do it whenever you have PODs execution requests straightforward to other PODs. Because they know each other through Kubernetes network, it wouldn't work if for example you try to use the same approach to establish communication between front-end app and back-end app, because one runs in client local machine and other in Kubernetes.
 
 ### Configure .Net Core Web API (stateless-api/Voter.Api)
 We are going to create the POD and once again we are going to mount a volume where the appsettings.json will be placed within the POD and replace the container file. Create a api.yaml file in the Demo directory with the content:
