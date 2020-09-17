@@ -70,7 +70,7 @@ This command is going to take a while to finish, so be patient.
 ### Create vote-app Container
 Once you have the image you can create the container using the command:
 ```docker
-docker run --name app -d -p 8085:80 vote-app
+docker run --name app -d -p 8085:80 vote-app:v1
 ```
 At this point you are already familiar with the parameters we are using.
 
@@ -120,7 +120,7 @@ This command is going to take a while to finish, so be patient.
 ### Create vote-api Container
 Once you have the image you can create the container using the command:
 ```docker
-docker run --name api -d -it --env ALLOWED_ORIGIN=http://localhost:8085 -p 8086:80 vote-api
+docker run --name api -d -it --env ALLOWED_ORIGIN=http://localhost:8085 -p 8086:80 vote-api:v1
 ```
 At this point you are already familiar with the parameters we are using but **--env** that sets the value of an environment variable to the desired one.
 
