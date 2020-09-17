@@ -30,7 +30,7 @@ kubectl create -f .\mongo.yaml
 ```
 
 ### Exposing Mongo POD
-As this pod needs to be accessed be the back-end, we are going to expose it creating the db-service.yaml in the Demo directory with the fallowing content:
+As this pod needs to be accessed by the back-end, we are going to expose it creating the db-service.yaml in the Demo directory with the fallowing content:
 ```yaml
 apiVersion: v1
 kind: Service
