@@ -88,7 +88,7 @@ metadata:
   namespace: demo
 data:
   app.config.json: '{
-    "apiUrl": "https://[Kubernetes IP Address]:30366"
+    "apiUrl": "http://[Kubernetes IP Address]:30366"
 }'
 ```
 And then we can execute the create command:
