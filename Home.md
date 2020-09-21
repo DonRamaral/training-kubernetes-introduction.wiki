@@ -1,8 +1,8 @@
 Welcome to the Kubernetes Introduction Training wiki!
 
-You can fallow the steps in the sidebar or listed bellow to start learning the basic about Kubernetes, to run this training lab you will need [Docker Desktop for Windows](https://hub.docker.com/editions/community/docker-ce-desktop-windows).
+You can follow the steps in the sidebar or listed below to start learning the basics about Kubernetes. To run this training lab you will need [Docker Desktop for Windows](https://hub.docker.com/editions/community/docker-ce-desktop-windows).
 
-List of content:
+List of contents:
 
 1. [Understanding Containers and Docker](https://github.com/DonRamaral/training-kubernetes-introduction/wiki/Understanding-Containers-and-Docker)
 2. [Getting familiar with Docker](https://github.com/DonRamaral/training-kubernetes-introduction/wiki/Getting-familiar-with-Docker)

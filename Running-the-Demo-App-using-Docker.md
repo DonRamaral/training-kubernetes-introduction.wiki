@@ -1,5 +1,5 @@
 # Summary
-So far, we have learned a lot of new stuffs related to Containers and Docker itself, now it is time to use this knowledge to set up the Demo App running in your local machine.
+So far, we have learned a lot of new things related to Containers and Docker itself. Now it is time to use this knowledge to set up the Demo App running on your local machine.
 
 ## Architecture
 The project is very simple, it is a Vote App where you can register a question and users can anonymously vote "yes" or "no" as an answer to the question. The Web UI was create using Angular 8 and the Web API using .Net Core that persists data in a Mongo instance.
@@ -9,21 +9,21 @@ The next steps are going to guide you through the configuration steps to run the
 ## Configure Mongo instance
 
 ### Pull Image
-So, first things first lest pull [Mongo](https://hub.docker.com/_/mongo) Image using from Docker Hub using the command:
+So, first things first les't pull the [Mongo](https://hub.docker.com/_/mongo) image we are using from Docker Hub with command:
 ```docker
 docker pull mongo
 ```
 
 ### Create Mongo container
-To create Mongo container execute the command
+To create a Mongo container execute the command
 ```docker
 docker run --name mongo -it -d --restart always -p 27017:27017 mongo
 ```
 Parameter list:
-- **-it**: For interactive processes (like a shell), you must use **-i -t** together in order to allocate a tty for the container process. **-i -t** is often written **-it**
+- **-it**: For interactive processes (like a shell), you must use **-i -t** together to allocate a tty for the container process. **-i -t** is often written **-it**
 - **-d**: Run container in background and print its ID.
-- **--name: Container name.
-- **-p: Publish a container's port(s) to the host, what is at left from : is how you access it from your host machine and at right is the port docker uses internally in that container. You can have this parameter repeated multiple times.
+- **--name**: Container name.
+- **-p**: Publish a container's port(s) to the host, what is at left from : is how you access it from your host machine and at right is the port docker used internally in that container. You can have this parameter repeated multiple times.
 - **mongo**: the last thing you type is the image:tag you want to use.
 
 ### Access mongo container
@@ -33,7 +33,7 @@ docker exec -it mongo bash
 ```
 
 ### Create data
-The fallowing commands are going to execute mongo CLI and create a new Database called Demo, a Collection called Users insert some users and select it all
+The following commands are going to execute mongo CLI and create a new Database called Demo. A Collection called Users inserts some users and selects it all
 ```mongo
 mongo
 use Vote
@@ -44,7 +44,7 @@ db.Questions.find(questions=> true)
 
 ## Deploying the Web UI Angular App (stateless-app)
 
-In the [stateless-app](https://github.com/DonRamaral/training-kubernetes-introduction/tree/master/stateless-app) we are going to find the Dockerfile used to build our Image, It is a multi stage process that I am going to explain really fast:
+In the [stateless-app](https://github.com/DonRamaral/training-kubernetes-introduction/tree/master/stateless-app) we are going to find the Dockerfile used to build our image. It is a multi-stage process that I am going to explain really fast:
 ```dockerfile
 FROM node:12.7-alpine AS build                                                   # Defines the base image and creates a stage called build
 WORKDIR /usr/src/app                                                             # Moves to a work directory /usr/src/app 
@@ -57,10 +57,10 @@ FROM nginx:1.17.1-alpine                                                        
 COPY nginx.conf /etc/nginx/nginx.conf                                            # Copies a nginx.conf we have create to indicate how nginx is going to work to /etc/nginx/ containers directory
 COPY --from=build /usr/src/app/dist/stateless-app /usr/share/nginx/html          # Gets all the files that are in build stage within the directory /usr/src/app/dist/stateless-app to the new stage directory /usr/share/nginx/html
 ```
-At this stage I a considering you have downloaded the project already, if don't go ahead and do so.
+At this stage I am considering you have downloaded the project already, if don't go ahead and do so.
 
 ### Build vote-app image
-Move you console entry point to [stateless-app] (https://github.com/DonRamaral/training-kubernetes-introduction/tree/master/stateless-app) and execute command:
+Move you console entry point to [stateless-app] (https://github.com/DonRamaral/training-kubernetes-introduction/tree/master/stateless-app) and execute the command:
 ```docker
 docker build -t vote-app:v1 .
 ```
@@ -77,14 +77,14 @@ At this point you are already familiar with the parameters we are using.
 ### Updating configuration files
 This Angular app fetches the API URL from [app.config.json](https://github.com/DonRamaral/training-kubernetes-introduction/blob/master/stateless-app/src/assets/config/app.config.json) and we need to update its value to use the url where we are going to publish our API. To do that we can use the [docker cp](https://docs.docker.com/engine/reference/commandline/cp/) command, so that you can copy a file from your local machine to a container folder. 
 
-So, move you console entry to the DEMO directory you have create at the beginning of this training and  **create a new app.config.json** file replacing the url to *http://localhost:8086* the run the command:
+So, move you console entry to the DEMO directory you have created at the beginning of this course and  **create a new app.config.json** file replacing the url with *http://localhost:8086* then run the command:
 ```
 docker cp .\app.config.json app:/usr/share/nginx/html/assets/config
 ```
-The above command is copping the app.config.json file from your local machine into a container named *app* within the directory */usr/share/nginx/html/assets/config*
+The above command is copying the app.config.json file from your local machine into a container named *app* within the directory */usr/share/nginx/html/assets/config*
 
 ## Deploying the .Net Core Web API (stateless-api/Voter.Api)
-In the [stateless-api/Voter.Api] (https://github.com/DonRamaral/training-kubernetes-introduction/tree/master/stateless-api/Voter.Api) we are going to find the Dockerfile used to build our Image, It is a multi stage process that I am going to explain really fast:
+In the [stateless-api/Voter.Api] (https://github.com/DonRamaral/training-kubernetes-introduction/tree/master/stateless-api/Voter.Api) we are going to find the Dockerfile used to build our image, It is a multi-stage process that I am going to explain really fast:
 
 ```dockerfile
 FROM mcr.microsoft.com/dotnet/core/aspnet:3.1-buster-slim AS base          # Defines the base image and creates a stage called base
@@ -111,7 +111,7 @@ ENTRYPOINT ["dotnet", "Voter.Api.dll"]                                     # Sta
 ```
 
 ### Build vote-api image
-Move you console entry point to [stateless-api/Voter.Api] (https://github.com/DonRamaral/training-kubernetes-introduction/tree/master/stateless-api/Voter.Api) and execute command:
+Move you console entry point to [stateless-api/Voter.Api] (https://github.com/DonRamaral/training-kubernetes-introduction/tree/master/stateless-api/Voter.Api) and execute the command:
 ```docker
 docker build -t vote-api:v1 .
 ```
@@ -125,7 +125,7 @@ docker run --name api -d -it --env ALLOWED_ORIGIN=http://localhost:8085 -p 8086:
 At this point you are already familiar with the parameters we are using but **--env** that sets the value of an environment variable to the desired one.
 
 ### Updating configuration files
-The Web API uses an [appsettings.json](https://github.com/DonRamaral/training-kubernetes-introduction/blob/master/stateless-api/Voter.Api/appsettings.json)  to configure the **VoteDatabaseSettings**, within this property we are going to find a **ConnectionString** attribute that is pointing to *localhost*, it will not work inside docker network as localhost points to the container itself, we need to update the localhost by the IP address of the Network Adapter we are using with docker, that means we need to run:
+The Web API uses an [appsettings.json](https://github.com/DonRamaral/training-kubernetes-introduction/blob/master/stateless-api/Voter.Api/appsettings.json)  to configure the **VoteDatabaseSettings**. Within this property we are going to find a **ConnectionString** attribute that is pointing to *localhost*, it will not work inside docker network as localhost points to the container itself. We need to update the localhost by the IP address of the Network Adapter we are using with docker, that means we need to run:
 ```
 ipconfig
 ```
@@ -136,8 +136,8 @@ Now we are going to access the api container using the command:
 docker exec -it api bash
 ```
 
-And what I am going to show you know is not piratical in real world, but will put one more technique in your tool set.
-As we are using a Linux BASE IMAGE that provides bash for us, we can install programs within the container using Linux package manager *apt-get*, so we are going to install *vim* that is a Linux text editor and update our file, executing the fallowing commands
+And what I am going to show you know is not practical in the real world, but will put one more technique in your tool set.
+As we are using a Linux BASE IMAGE that provides bash for us, we can install programs within the container using Linux package manager *apt-get*, so we are going to install *vim* that is a Linux text editor and update our file, executing the following commands
 ```
 apt-get update
 apt-get install vim
@@ -148,11 +148,11 @@ Once we have *vim* installed we can edit the [appsettings.json](https://github.c
 vim appsettings.json
 ```
 
-To write in a file using vim, you need to press the key **i** that tells vim we want to enter in the INSERT mode, then we can use the arrow keys to move until the place we want to edit, go to *ConnectionString* and replace *localhost* by the IP Address we took note previously.
+To write in a file using vim, you need to press the key **i** that tells vim we want to enter into the INSERT mode, then we can use the arrow keys to move to until the place we want to edit. Go to *ConnectionString* and replace *localhost* with the IP Address we took note of previously.
 
-Once you finish editing you can pres *Esc* to exit from INSERT mode and then type *:wq!* that tells *vim* to write (save) and quite from vim.
+Once you finish editing you can press *Esc* to exit INSERT mode and then type *:wq!* that tells *vim* to write (save) and quite vim.
 
-**Note:** If you have done something wrong you can always type *Esc* and then type *:q!*, so you quit fro vim without save you changes.
+**Note:** If you have done something wrong you can always type *Esc* and then type *:q!*, so you quit vim without saving your changes.
 
 Don't forget to restart the container so .Net can load the new settings
 ```

@@ -1,6 +1,6 @@
 # Summary
 
-Now we are familiar with what are POD and Services we can start learn some other concepts in order to deploy our Demo application. Before we proceed I must tell you that production environments uses other techniques to deploy applications on Kubernetes clusters and what we are about to do is focused on learning the basics and how to handle specific scenarios. good luck!
+Now we are familiar with what POD and Services are, we can start to learn some other concepts in order to deploy our Demo application. Before we proceed, I must tell you that production environments use other techniques to deploy applications on Kubernetes clusters and what we are about to do is focused on learning the basics and how to handle specific scenarios. Good luck!
 
 ## Configure Mongo POD
 
@@ -26,7 +26,7 @@ kubectl create -f .\mongo.yaml
 ```
 
 ### Exposing Mongo POD
-As this pod needs to be accessed by the back-end, we are going to expose it creating the db-service.yaml in the Demo directory with the fallowing content:
+As this pod needs to be accessed by the back-end, we are going to expose it creating the db-service.yaml in the Demo directory with the following content:
 ```yaml
 apiVersion: v1
 kind: Service
@@ -58,12 +58,12 @@ Parameter list:
 - **exec**: Execute a command in a container.
 - **--stdin**: Pass stdin to the container.
 - **--tty**: Stdin is a TTY.
-- **-n**: Namespace where the pods is
+- **-n**: Namespace where the pod is
 - **-- /bin/bash**: What comes after *--* is the command you want to execute, in this case we are asking to be redirected to */bin/bash*
 
 ### Create data
 
-Once again, the fallowing commands are going to execute mongo CLI and create a new Database called Demo, a Collection called Users insert some users and select it all:
+Once again, the following commands are going to execute mongo CLI and create a new Database called Demo, a Collection called Users inserts some users and selects it all:
 ```
 mongo
 use Vote
@@ -74,12 +74,12 @@ db.Questions.find(questions=> true)
 
 ## Deploying the Web UI Angular App (stateless-app)
 
-I am assuming you have built the image from previous exercise, if you don't, click [here](https://github.com/DonRamaral/training-kubernetes-introduction/wiki/Running-the-Demo-App-using-Docker#deploying-the-web-ui-angular-app-stateless-app) and fallow the instructions.
+I am assuming you have built the image from previous exercise, if you have not, click [here](https://github.com/DonRamaral/training-kubernetes-introduction/wiki/Running-the-Demo-App-using-Docker#deploying-the-web-ui-angular-app-stateless-app) and follow the instructions.
 
-So, before we create the POD a need to introduce a new resource that is [ConfigMaps](https://kubernetes.io/docs/concepts/configuration/configmap/), read the documentation for more info. What you need to learn for now is that we are going to use it to replace our config files, so that we don't need to to manually move files manually.
+So, before we create the POD I need to introduce a new resource that is [ConfigMaps](https://kubernetes.io/docs/concepts/configuration/configmap/). Read the documentation for more info. What you need to learn for now is that we are going to use it to replace our config files, so that we don't need to move files manually.
 
 ### Creating ConfigMaps
-Now we are going to create a app-config.yaml file in the Demo directory with this content:
+Now we are going to create an app-config.yaml file in the Demo directory with this content:
 ```yaml
 apiVersion: v1
 kind: ConfigMap
@@ -99,7 +99,7 @@ kubectl create -f .\app-config.yaml
 **Note**: Don't forget to replace the **[Kubernetes IP Address]** by Ethernet adapter vEthernet (KubernetesNAT) or Ethernet adapter vEthernet (DockerNAT) Autoconfiguration IPv4 Address.
 
 ### Configure Angular App (stateless-app) POD
-Now I will introduce you to a technique were we create a new POD with a volume, that is a directory within a POD and then use this volume to replace a file within a container, so we are going to create the app.yaml file with this content:
+Now I will introduce you to a technique where we create a new POD with a volume, that is a directory within a POD and then use this volume to replace a file within a container, so we are going to create the app.yaml file with this content:
 ```yaml
 apiVersion: v1
 kind: Pod
@@ -128,7 +128,7 @@ kubectl create -f .\app.yaml
 ```
 
 ### Expose Angular App (stateless-app) POD
-Previously we have learned that pods exposes containers within Kubernetes internal network, if we don't we are learning now. As this pod will hosts the front-end container, we are going to expose it creating the app-service.yaml in the Demo directory with the fallowing content:
+Previously we learned that pods expose containers within Kubernetes internal network. If we have not. we will learn now. As this pod will host the front-end container, we are going to expose it creating the app-service.yaml in the Demo directory with the following content:
 ```yaml
 apiVersion: v1
 kind: Service
@@ -153,10 +153,10 @@ kubectl create -f .\app-service.yaml
 
 ## Deploying the .Net Core Web API (stateless-api/Voter.Api)
 
-I am assuming you have built the image from previous exercise, if you don't, click [here](https://github.com/DonRamaral/training-kubernetes-introduction/wiki/Running-the-Demo-App-using-Docker#deploying-the-net-core-web-api-stateless-apivoterapi) and fallow the instructions.
+I am assuming you have built the image from previous exercise, if you have not, click [here](https://github.com/DonRamaral/training-kubernetes-introduction/wiki/Running-the-Demo-App-using-Docker#deploying-the-net-core-web-api-stateless-apivoterapi) and follow the instructions.
 
 ### Creating ConfigMaps
-Now we are going to create a api-config.yaml file in the Demo directory with this content:
+Now we are going to create an api-config.yaml file in the Demo directory with this content:
 ```yaml
 apiVersion: v1
 kind: ConfigMap
@@ -184,10 +184,10 @@ And then we can execute the create command:
 kubectl create -f .\api-config.yaml
 ```
 
-**Note**: Note that we are using the service name as the mongo connection string "mongodb://db-service:27017", you can do it whenever you have PODs execution requests straightforward to other PODs. Because they know each other through Kubernetes network, it wouldn't work if for example you try to use the same approach to establish communication between front-end app and back-end app, because one runs in client local machine and other in Kubernetes.
+**Note**: We are using the service name as the mongo connection string "mongodb://db-service:27017", you can do it whenever you have execution requests that are straightforward to other PODs. Because they know each other through Kubernetes network, it wouldn't work if for example you try to use the same approach to establish communication between front-end app and back-end app. This is because one runs in the client local machine and the other in Kubernetes.
 
 ### Configure .Net Core Web API (stateless-api/Voter.Api)
-We are going to create the POD and once again we are going to mount a volume where the appsettings.json will be placed within the POD and replace the container file. Create a api.yaml file in the Demo directory with the content:
+We are going to create the POD and once again we are going to mount a volume where the appsettings.json will be placed within the POD and replace the container file. Create an api.yaml file in the Demo directory with the content:
 ```yaml
 apiVersion: v1
 kind: Pod
@@ -221,7 +221,7 @@ kubectl create -f .\api.yaml
 **Note**: Don't forget to replace the **[Kubernetes IP Address]** by Ethernet adapter vEthernet (KubernetesNAT) or Ethernet adapter vEthernet (DockerNAT) Autoconfiguration IPv4 Address.
 
 ### Expose .Net Core Web API (stateless-api/Voter.Api) POD
-As this pod will hosts the back-end container, we are going to expose it creating the api-service.yaml in the Demo directory with the fallowing content:
+As this pod will host the back-end container, we are going to expose it creating the api-service.yaml in the Demo directory with the following content:
 ```yaml
 apiVersion: v1
 kind: Service
@@ -247,12 +247,12 @@ kubectl create -f .\api-service.yaml
 ## Explain
 
 In case you are curious about some parameter or configuration, Kubernetes offers the *explain* command to help you with that.
-Its usage is very simple, you need to specify the path of what you want to know, lets say that you want to know more about what is a *volumeMounts*, you just execute the command:
+Its usage is very simple, you need to specify the path of what you want to know, let's say that you want to know more about what a *volumeMounts* is, you just execute the command:
 ```kubernetes
 kubectl explain pod.spec.containers.volumeMounts 
 ```
 
-or you want to now what is a networkPolicy so you can find the documentation and learn how to use it
+or you want to know what a networkPolicy is so you can learn how to use it
 ```kubernetes
 kubectl explain networkPolicy 
 ``` 
